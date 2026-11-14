@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香料魔法師的暖心咖哩廚房｜彰化社區大學 18週精選課程</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts：Noto Sans TC 與 Inter 提升中文繁體閱讀質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入 Lucide Icons 提供清晰易懂的圖示 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            curry: {
+              cream: '#FDF8F2',     // 溫暖米白背景
+              paper: '#FFFDF9',     // 卡片微暖白
+              sand: '#F5EAD8',      // 淺薑黃底色
+              turmeric: '#D97706',  // 薑黃主色
+              amber: '#EA580C',     // 暖橘強調色
+              cinnamon: '#9A3412',  // 肉桂深橘棕
+              brown: '#3E2723',     // 烘焙香料深棕（高對比主文字）
+              muted: '#5D4037',     // 次要深棕文字
+              leaf: '#2E7D32',      // 香草綠（點綴標籤）
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基礎字體大小變數，支援長輩與全齡友善切換 */
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    html.font-large {
+      --base-font-size: 19px;
+    }
+    html.font-xlarge {
+      --base-font-size: 22px;
+    }
+
+    body {
+      background-color: #FDF8F2;
+      color: #3E2723;
+      line-height: 1.7;
+    }
+
+    /* 細膩的香料顆粒感漸層背景 */
+    .hero-gradient {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 45%, #FDE68A 100%);
+    }
+
+    /* 卡片懸停微浮動效果 */
+    .warm-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .warm-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(154, 52, 18, 0.14);
+    }
+
+    /* 提示訊息框動畫 */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-curry-brown">
+
+  <!-- 頂部無障礙與便利工具列 (Sticky Header) -->
+  <header class="sticky top-0 z-40 bg-curry-paper/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 品牌識別 -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-600 text-white shadow-sm">
+          <i data-lucide="flame" class="w-6 h-6"></i>
+        </span>
+        <div>
+          <span class="block text-xs font-bold tracking-wider text-curry-cinnamon">彰化社區大學｜課程規劃案</span>
+          <span class="block text-sm sm:text-base font-bold text-curry-brown">香料魔法師的暖心咖哩廚房</span>
+        </div>
+      </div>
+
+      <!-- 右側功能按鈕群：字體切換 + 一鍵複製 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 字體大小切換器 -->
+        <div class="flex items-center bg-curry-sand/80 p-1 rounded-xl border border-amber-300/70" role="group" aria-label="字體大小調整">
+          <span class="hidden md:inline-flex items-center gap-1 text-xs font-bold text-curry-muted px-2">
+            <i data-lucide="type" class="w-3.5 h-3.5"></i> 字級
+          </span>
+          <button type="button" onclick="setFontSize('normal')" id="btn-font-normal"
+            class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-600 text-white shadow-sm cursor-pointer">
+            標準
+          </button>
+          <button type="button" onclick="setFontSize('large')" id="btn-font-large"
+            class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer">
+            放大
+          </button>
+          <button type="button" onclick="setFontSize('xlarge')" id="btn-font-xlarge"
+            class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer">
+            特大
+          </button>
+        </div>
+
+        <!-- 一鍵複製完整課程文字稿按鈕 -->
+        <button type="button" onclick="copyCourseDraft()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-curry-brown hover:bg-curry-cinnamon text-amber-50 text-xs sm:text-sm font-bold shadow-sm transition active:scale-95 cursor-pointer">
+          <i data-lucide="clipboard-copy" class="w-4 h-4 text-amber-300"></i>
+          <span>一鍵複製完整課程文字稿</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. 頁首 (Hero Section) -->
+  <section class="hero-gradient relative overflow-hidden border-b border-amber-200">
+    <!-- 裝飾性幾何香料圓環 -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-orange-400/20 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 relative z-10">
+      <div class="max-w-4xl">
+        <!-- 課程標籤 -->
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-amber-300 shadow-sm mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-600 animate-pulse"></span>
+          <span class="text-sm font-bold text-curry-cinnamon tracking-wide">
+            彰化社區大學 18週精選課程 ｜ 跨世代共學 (20~80歲)
+          </span>
+        </div>
+
+        <!-- 主標題 -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-curry-brown tracking-tight leading-tight mb-5">
+          香料魔法師的<span class="text-amber-600">暖心咖哩廚房</span>
+        </h1>
+
+        <!-- 副標題 -->
+        <p class="text-lg sm:text-xl text-curry-muted font-medium leading-relaxed mb-8 max-w-3xl">
+          用一鍋咖哩的溫度，連結跨世代情感、辨識數位資訊，煮出健康美味與生活智慧。
+        </p>
+
+        <!-- 三大核心亮點膠囊 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl">
+          <div class="flex items-center gap-3 bg-white/85 backdrop-blur-sm px-4 py-3 rounded-2xl border border-amber-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-amber-700">異國與在地風味</div>
+              <div class="text-sm font-bold text-curry-brown">香料科學與手作烹飪</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/85 backdrop-blur-sm px-4 py-3 rounded-2xl border border-amber-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-rose-700">社會情緒學習 (SEL)</div>
+              <div class="text-sm font-bold text-curry-brown">青銀共學與情緒覺察</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/85 backdrop-blur-sm px-4 py-3 rounded-2xl border border-amber-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-emerald-700">數位資訊素養</div>
+              <div class="text-sm font-bold text-curry-brown">破解食譜謠言與雲端共創</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+
+    <!-- 2. 課程核心資訊區 (卡片式設計) -->
+    <section aria-labelledby="core-info-heading">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-1.5 h-8 rounded-full bg-amber-600"></div>
+        <h2 id="core-info-heading" class="text-2xl sm:text-3xl font-black text-curry-brown">課程核心資訊</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 卡片 1：課程理念 -->
+        <article class="warm-card bg-curry-paper rounded-2xl p-6 sm:p-7 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-xl font-bold text-curry-cinnamon">課程理念</h3>
+          </div>
+          <p class="text-curry-brown font-medium leading-relaxed">
+            透過料理世界各國咖哩，結合數位資訊辨識與情緒覺察溝通，培養跨世代共學樂趣，讓學員煮出健康美味並傳遞溫暖。
+          </p>
+        </article>
+
+        <!-- 卡片 2：條件限制 (招生對象) -->
+        <article class="warm-card bg-curry-paper rounded-2xl p-6 sm:p-7 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-xl font-bold text-curry-cinnamon">條件限制（招生對象）</h3>
+          </div>
+          <p class="text-curry-brown leading-relaxed">
+            歡迎20至80歲、對料理或數位學習有興趣的民眾報名，無須具備烹飪基礎。課程為初階入門，僅需具備基本生活自理能力，能安全使用刀具與爐火，並保有開放心胸願意與不同年齡層夥伴溝通協作、嘗試操作智慧型手機查詢資料即可。
+          </p>
+        </article>
+
+        <!-- 卡片 3：課程目標 (橫跨兩欄以利清晰閱讀) -->
+        <article class="warm-card md:col-span-2 bg-curry-paper rounded-2xl p-6 sm:p-7 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-xl font-bold text-curry-cinnamon">課程目標</h3>
+          </div>
+          <p class="text-curry-brown leading-relaxed">
+            為連結社區跨世代情感並對抗網路食譜假訊息，本課程教導香料科學與多國咖哩烹飪。學員將學會辨識數位食譜真偽、掌握火候調味技巧，在小組協作中覺察自我與他人情緒，培養耐心與同理心，最終將手作溫度帶入家庭與彰化在地社區關懷。
+          </p>
+        </article>
+
+        <!-- 卡片 4：授課方式 (Badge 呈現) -->
+        <article class="warm-card bg-curry-paper rounded-2xl p-6 sm:p-7 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-yellow-100 text-yellow-800 flex items-center justify-center">
+              <i data-lucide="presentation" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-xl font-bold text-curry-cinnamon">授課方式</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 講師示範與實際操作
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 團體互動及小組活動
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 案例討論與心得分享
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 實物觀賞及樣品教學
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 主題探討或簡報介紹
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-curry-sand text-curry-brown font-bold text-sm border border-amber-300/80">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i> 學員上台表演與展現
+            </span>
+          </div>
+        </article>
+
+        <!-- 卡片 5：發展計畫 -->
+        <article class="warm-card bg-curry-paper rounded-2xl p-6 sm:p-7 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-xl font-bold text-curry-cinnamon">發展計畫</h3>
+          </div>
+          <p class="text-curry-brown leading-relaxed">
+            未來將進階開設「彰化在地物產創意咖哩研發」，結合社區小農食材與長者關懷共餐，並建立數位食譜資料庫永續傳承。
+          </p>
+        </article>
+
+        <!-- 卡片 6：教學設計亮點 -->
+        <article class="warm-card md:col-span-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6 sm:p-7 border-2 border-amber-300 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">單堂教案示範</span>
+                <h3 class="text-xl font-bold text-curry-brown">教學設計亮點：第4週《網紅食譜大破解》</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white text-curry-cinnamon text-xs font-bold border border-amber-300">
+              總時長 180 分鐘
+            </span>
+          </div>
+
+          <!-- 視覺化流程步驟 + 完整原始文字 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div class="bg-white/90 p-3.5 rounded-xl border border-amber-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold mb-1">步驟 1 · 15m</span>
+              <p class="font-bold text-curry-brown text-sm">破冰分享飲食心情</p>
+            </div>
+            <div class="bg-white/90 p-3.5 rounded-xl border border-amber-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-xs font-bold mb-1">步驟 2 · 30m</span>
+              <p class="font-bold text-curry-brown text-sm">講師示範辨識網路食譜誇大話術</p>
+            </div>
+            <div class="bg-white/90 p-3.5 rounded-xl border border-amber-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">步驟 3 · 100m</span>
+              <p class="font-bold text-curry-brown text-sm">小組實作查證並改良減鹽咖哩</p>
+            </div>
+            <div class="bg-white/90 p-3.5 rounded-xl border border-amber-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-bold mb-1">步驟 4 · 35m</span>
+              <p class="font-bold text-curry-brown text-sm">共食與情緒回饋</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-curry-muted bg-white/70 px-4 py-2.5 rounded-xl border border-amber-200/80">
+            <strong>完整流程紀錄：</strong>第4週《網紅食譜大破解》：1.破冰分享飲食心情(15m) 2.講師示範辨識網路食譜誇大話術(30m) 3.小組實作查證並改良減鹽咖哩(100m) 4.共食與情緒回饋(35m)。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 18週完整課程大綱區 -->
+    <section aria-labelledby="syllabus-heading" class="pt-2">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-1.5 h-8 rounded-full bg-amber-600"></div>
+            <h2 id="syllabus-heading" class="text-2xl sm:text-3xl font-black text-curry-brown">18週完整課程大綱</h2>
+          </div>
+          <p class="text-curry-muted text-sm sm:text-base">
+            融合香料料理實作、社會情緒學習（SEL）與數位資訊素養的跨世代學習旅程
+          </p>
+        </div>
+
+        <!-- 檢視模式切換按鈕：時間軸卡片 vs 表格檢視 -->
+        <div class="inline-flex items-center bg-curry-sand p-1.5 rounded-2xl border border-amber-300 self-start md:self-auto" role="tablist" aria-label="課程大綱檢視模式">
+          <button type="button" id="view-timeline-btn" onclick="switchView('timeline')" role="tab" aria-selected="true"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white shadow-sm transition cursor-pointer">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>時間軸卡片檢視</span>
+          </button>
+          <button type="button" id="view-table-btn" onclick="switchView('table')" role="tab" aria-selected="false"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer">
+            <i data-lucide="table" class="w-4 h-4"></i>
+            <span>表格檢視</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 篩選器與關鍵字搜尋列 -->
+      <div class="bg-curry-paper p-4 sm:p-5 rounded-2xl border border-amber-200 shadow-sm mb-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- 分類篩選按鈕 -->
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="課程主題篩選">
+            <button type="button" onclick="setFilter('all')" data-filter="all"
+              class="filter-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-curry-brown text-white shadow-sm transition cursor-pointer">
+              全部週次 (18)
+            </button>
+            <button type="button" onclick="setFilter('sel')" data-filter="sel"
+              class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> 社會情緒學習亮點
+            </button>
+            <button type="button" onclick="setFilter('info')" data-filter="info"
+              class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span> 資訊素養亮點
+            </button>
+            <button type="button" onclick="setFilter('cook')" data-filter="cook"
+              class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span> 實作料理
+            </button>
+            <button type="button" onclick="setFilter('special')" data-filter="special"
+              class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-purple-600"></span> 特別活動
+            </button>
+          </div>
+
+          <!-- 搜尋框 -->
+          <div class="relative w-full lg:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-curry-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="search-input" oninput="handleSearch(this.value)"
+              placeholder="搜尋週次、食材或關鍵字..."
+              aria-label="搜尋課程大綱"
+              class="w-full pl-10 pr-9 py-2 rounded-xl bg-curry-cream border border-amber-300 text-curry-brown placeholder-curry-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button type="button" id="clear-search-btn" onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-curry-muted hover:text-curry-brown p-1 cursor-pointer"
+              aria-label="清除搜尋">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 篩選結果計數提示 -->
+        <div class="flex items-center justify-between text-xs sm:text-sm text-curry-muted border-t border-amber-100 pt-3">
+          <span id="result-count">目前顯示全部 18 週課程</span>
+          <button type="button" id="reset-filter-btn" onclick="resetAllFilters()" class="hidden text-amber-700 font-bold hover:underline cursor-pointer">
+            重設篩選條件
+          </button>
+        </div>
+      </div>
+
+      <!-- 檢視 A：時間軸卡片檢視 -->
+      <div id="timeline-view" class="relative pl-6 sm:pl-8 border-l-4 border-amber-300/90 space-y-5">
+        <!-- 由 JavaScript 動態渲染 18 週時間軸卡片 -->
+      </div>
+
+      <!-- 檢視 B：表格檢視 -->
+      <div id="table-view" class="hidden bg-curry-paper rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-curry-sand border-b-2 border-amber-300 text-curry-brown">
+                <th class="py-4 px-4 sm:px-6 font-black text-sm sm:text-base whitespace-nowrap w-28">週次</th>
+                <th class="py-4 px-4 sm:px-6 font-black text-sm sm:text-base min-w-[220px] w-1/3">主題</th>
+                <th class="py-4 px-4 sm:px-6 font-black text-sm sm:text-base min-w-[300px]">內容</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-amber-200/80">
+              <!-- 由 JavaScript 動態渲染 18 週表格列 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 查無資料時的友善提示 -->
+      <div id="empty-state" class="hidden text-center py-12 px-4 bg-curry-paper rounded-2xl border border-amber-200">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold text-curry-brown mb-1">找不到符合條件的週次</h3>
+        <p class="text-sm text-curry-muted mb-4">請嘗試更換其他篩選標籤或清除搜尋關鍵字。</p>
+        <button type="button" onclick="resetAllFilters()"
+          class="px-4 py-2 rounded-xl bg-amber-600 text-white text-sm font-bold hover:bg-amber-700 transition cursor-pointer">
+          顯示全部 18 週課程
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-curry-brown text-amber-100/90 mt-16 border-t-4 border-amber-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-bold text-lg text-amber-300 mb-1">香料魔法師的暖心咖哩廚房</div>
+        <p class="text-sm text-amber-100/80">彰化社區大學 18週精選課程規劃示意網頁</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="copyCourseDraft()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold transition cursor-pointer">
+          <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
+          <span>複製完整課程文字稿</span>
+        </button>
+        <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-sm font-bold transition">
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          <span>回到頂部</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 複製成功提示 Toast -->
+  <div id="toast-notification" role="status" aria-live="polite"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-curry-brown text-white shadow-xl border border-amber-400/50 text-sm sm:text-base font-bold">
+    <i data-lucide="check-circle" class="w-5 h-5 text-amber-400 shrink-0"></i>
+    <span id="toast-message">已成功複製完整課程文字稿！可直接貼入系統。</span>
+  </div>
+
+  <!-- 隱藏的文字區域，用於兼容 iFrame 與各瀏覽器的剪貼簿複製 -->
+  <textarea id="hidden-copy-area" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // 完整 18 週課程資料庫（一字不漏收錄指定主題與內容，並標記對應亮點分類）
+    const syllabusData = [
+      {
+        weekNum: 1,
+        week: "第1週",
+        title: "相見歡：我的味道記憶",
+        content: "破冰認識20至80歲跨世代夥伴，分享記憶中最療癒的一道菜與背後故事。建立安全友善的廚房規範，體驗基礎香料嗅覺辨識，覺察氣味帶來的正向情緒連結。",
+        tags: ["sel"]
+      },
+      {
+        weekNum: 2,
+        week: "第2週",
+        title: "香料圖書館與數位尋寶",
+        content: "認識薑黃、孜然、芫荽等常見咖哩香料的實物特性與保存。學習使用手機辨識植物App與可信賴的農業資料庫，區分商業廣告與客觀食材知識。",
+        tags: ["info"]
+      },
+      {
+        weekNum: 3,
+        week: "第3週",
+        title: "基礎日式甘口咖哩與火候耐心",
+        content: "示範經典日式咖哩炒洋蔥技巧。透過長達30分鐘的慢火炒製，練習專注當下與情緒穩定，體會等待的價值，並學習食材切配的安全分工。",
+        tags: ["cook", "sel"]
+      },
+      {
+        weekNum: 4,
+        week: "第4週",
+        title: "網紅食譜大破解：資訊真偽辨識",
+        content: "探討網路流傳的「神奇減肥咖哩」或「一分鐘速成」食譜。引導學員比對多方資訊來源、查證營養標示，並分組實作改良版的健康低鈉蔬菜咖哩。",
+        tags: ["info", "cook"]
+      },
+      {
+        weekNum: 5,
+        week: "第5週",
+        title: "印度瑪薩拉：多元包容的調和",
+        content: "介紹印度綜合香料（Garam Masala）的搭配哲學，理解每種香料個性不同卻能融合。小組討論團隊合作中的差異與衝突化解，親手研磨專屬配方。",
+        tags: ["sel", "cook"]
+      },
+      {
+        weekNum: 6,
+        week: "第6週",
+        title: "泰式綠咖哩：情緒溫度計與溝通",
+        content: "學習泰式香草（香茅、南薑、檸檬葉）處理與綠咖哩醬製作。結合「辣度」與「情緒強度」的比喻，練習在廚房忙碌時用非暴力溝通表達需求與界線。",
+        tags: ["sel", "cook"]
+      },
+      {
+        weekNum: 7,
+        week: "第7週",
+        title: "南洋娘惹咖哩：跨文化與世代對話",
+        content: "認識融合華人與馬來文化的娘惹咖哩歷史。鼓勵年輕與銀髮學員分享各自的生命遷移或家族飲食演變故事，實作椰漿咖哩雞，體驗文化交融之美。",
+        tags: ["sel", "cook"]
+      },
+      {
+        weekNum: 8,
+        week: "第8週",
+        title: "彰化在地風土：尋找家鄉好食材",
+        content: "盤點彰化在地農特產（如社頭芭樂、二林蕎麥、田尾香草、芳苑雞蛋）。學習查詢產銷履歷QR Code與食安資訊，討論如何將在地食材融入咖哩料理。",
+        tags: ["info"]
+      },
+      {
+        weekNum: 9,
+        week: "第9週",
+        title: "公民素養週",
+        content: "由彰化社區大學安排",
+        tags: ["special"]
+      },
+      {
+        weekNum: 10,
+        week: "第10週",
+        title: "剩食大變身：惜食環保咖哩創意",
+        content: "探討食物浪費議題與冰箱管理。學員分組利用指定「隨機剩餘食材」進行腦力激盪，運用數位食譜搜尋技巧，合作設計出零浪費的創意風味咖哩。",
+        tags: ["info", "cook"]
+      },
+      {
+        weekNum: 11,
+        week: "第11週",
+        title: "網美擺盤術：手機攝影與視覺敘事",
+        content: "學習基礎食物擺盤美學與自然光運用。指導學員使用手機拍攝作品並進行適度修圖，同時討論社群媒體「完美濾鏡」背後的焦慮，建立健康的自我認同。",
+        tags: ["info", "sel"]
+      },
+      {
+        weekNum: 12,
+        week: "第12週",
+        title: "歐風紅酒牛肉咖哩：慢燉的陪伴",
+        content: "學習西式焦糖化與慢燉技法。在等待燉煮的空檔進行深度小組對話，練習傾聽夥伴近期生活壓力，彼此給予情感支持，感受共煮共食的陪伴力量。",
+        tags: ["sel", "cook"]
+      },
+      {
+        weekNum: 13,
+        week: "第13週",
+        title: "數位食譜詐騙與健康謠言防禦",
+        content: "針對長輩與年輕人常遇到的LINE群組養生謠言、假健康食品廣告進行案例剖析。學習事實查核工具，實作無添加人工色素的天然南瓜蔬食咖哩。",
+        tags: ["info", "cook"]
+      },
+      {
+        weekNum: 14,
+        week: "第14週",
+        title: "湯咖哩與烏龍麵：變化與彈性思維",
+        content: "製作清爽的北海道湯咖哩搭配手打烏龍麵。藉此引導學員思考面對生活突發狀況時，如何像調整湯頭濃度一樣保持心理彈性，學習轉念與自我調適。",
+        tags: ["sel", "cook"]
+      },
+      {
+        weekNum: 15,
+        week: "第15週",
+        title: "數位食譜共創：打造班級雲端食譜書",
+        content: "指導跨世代學員兩兩一組（青銀共學），運用手機語音輸入與簡單編輯工具，將這學期的拿手咖哩步驟、私房秘訣與心情故事記錄下來，彙整成數位檔案。",
+        tags: ["info", "sel"]
+      },
+      {
+        weekNum: 16,
+        week: "第16週",
+        title: "成果展籌備：菜單設計與角色分工",
+        content: "確定期末成果展呈現形式與料理品項。小組自主進行任務分配（採買、烹調、擺盤、導覽解說），練習在意見分歧時達成共識，並進行首次試作調整。",
+        tags: ["sel", "special"]
+      },
+      {
+        weekNum: 17,
+        week: "第17週",
+        title: "成果展總彩排：壓力調適與自信展現",
+        content: "進行成果展模擬演練與時間控管測試。針對上台分享或現場烹調可能產生的緊張情緒，帶領學員練習深呼吸與正念放鬆技巧，給予彼此正向鼓勵。",
+        tags: ["sel", "special"]
+      },
+      {
+        weekNum: 18,
+        week: "第18週",
+        title: "成果展：彰化暖心咖哩饗宴",
+        content: "舉辦「跨世代咖哩美食故事展」，學員分組現場烹調並展示親手製作的數位食譜卡，邀請親友與社區民眾品嚐，分享學習歷程中的感動與成長。",
+        tags: ["special", "cook"]
+      }
+    ];
+
+    // 標籤樣式對照表
+    const tagConfig = {
+      sel: { label: "社會情緒學習", bg: "bg-rose-100", text: "text-rose-800", border: "border-rose-200" },
+      info: { label: "資訊素養", bg: "bg-emerald-100", text: "text-emerald-800", border: "border-emerald-200" },
+      cook: { label: "實作料理", bg: "bg-amber-100", text: "text-amber-800", border: "border-amber-200" },
+      special: { label: "特別活動", bg: "bg-purple-100", text: "text-purple-800", border: "border-purple-200" }
+    };
+
+    let currentFilter = "all";
+    let currentSearch = "";
+    let currentView = "timeline";
+
+    // 渲染徽章 HTML
+    function renderBadges(tags) {
+      return tags.map(t => {
+        const cfg = tagConfig[t];
+        if (!cfg) return "";
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold ${cfg.bg} ${cfg.text} border ${cfg.border}">${cfg.label}</span>`;
+      }).join("");
+    }
+
+    // 取得篩選後的資料
+    function getFilteredData() {
+      return syllabusData.filter(item => {
+        const matchTag = currentFilter === "all" || item.tags.includes(currentFilter);
+        const query = currentSearch.trim().toLowerCase();
+        const matchQuery = !query ||
+          item.week.toLowerCase().includes(query) ||
+          item.title.toLowerCase().includes(query) ||
+          item.content.toLowerCase().includes(query);
+        return matchTag && matchQuery;
+      });
+    }
+
+    // 渲染時間軸卡片與表格
+    function renderSyllabus() {
+      const filtered = getFilteredData();
+      const timelineContainer = document.getElementById("timeline-view");
+      const tableBody = document.getElementById("table-body");
+      const emptyState = document.getElementById("empty-state");
+      const resultCount = document.getElementById("result-count");
+      const resetBtn = document.getElementById("reset-filter-btn");
+
+      // 更新計數文字
+      if (currentFilter === "all" && !currentSearch.trim()) {
+        resultCount.textContent = "目前顯示全部 18 週課程";
+        resetBtn.classList.add("hidden");
+      } else {
+        resultCount.textContent = `篩選結果：共找到 ${filtered.length} 週課程`;
+        resetBtn.classList.remove("hidden");
+      }
+
+      if (filtered.length === 0) {
+        timelineContainer.classList.add("hidden");
+        document.getElementById("table-view").classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      if (currentView === "timeline") {
+        timelineContainer.classList.remove("hidden");
+        document.getElementById("table-view").classList.add("hidden");
+      } else {
+        timelineContainer.classList.add("hidden");
+        document.getElementById("table-view").classList.remove("hidden");
+      }
+
+      // 1. 生成時間軸卡片 HTML
+      timelineContainer.innerHTML = filtered.map(item => {
+        const isSpecialWeek = item.weekNum === 9 || item.weekNum === 18;
+        const dotColor = item.weekNum === 18 ? "bg-purple-600 ring-purple-200" :
+                         item.weekNum === 9 ? "bg-stone-500 ring-stone-200" :
+                         "bg-amber-600 ring-amber-200";
+        const cardBg = item.weekNum === 18 ? "bg-gradient-to-br from-amber-50 via-orange-50 to-purple-50 border-amber-400" :
+                       item.weekNum === 9 ? "bg-stone-50 border-stone-300" :
+                       "bg-curry-paper border-amber-200/90";
+
+        return `
+          <div class="relative group">
+            <!-- 時間軸節點圓點 -->
+            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full ${dotColor} ring-4 transition-transform group-hover:scale-125"></span>
+
+            <article class="warm-card ${cardBg} rounded-2xl p-5 sm:p-6 border shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-xl ${isSpecialWeek ? 'bg-curry-cinnamon text-white' : 'bg-amber-600 text-white'} font-black text-sm tracking-wide shadow-xs">
+                    ${item.week}
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-bold text-curry-brown">
+                    ${item.title}
+                  </h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${renderBadges(item.tags)}
+                </div>
+              </div>
+              <p class="text-curry-brown/90 leading-relaxed">
+                ${item.content}
+              </p>
+            </article>
+          </div>
+        `;
+      }).join("");
+
+      // 2. 生成表格 HTML
+      tableBody.innerHTML = filtered.map((item, index) => {
+        const rowBg = item.weekNum === 18 ? "bg-amber-50/90" :
+                      item.weekNum === 9 ? "bg-stone-100/80" :
+                      index % 2 === 1 ? "bg-curry-cream/60" : "bg-curry-paper";
+        return `
+          <tr class="${rowBg} hover:bg-amber-100/50 transition">
+            <td class="py-4 px-4 sm:px-6 align-top whitespace-nowrap">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">
+                ${item.week}
+              </span>
+            </td>
+            <td class="py-4 px-4 sm:px-6 align-top">
+              <div class="font-bold text-curry-brown mb-1.5">${item.title}</div>
+              <div class="flex flex-wrap gap-1">${renderBadges(item.tags)}</div>
+            </td>
+            <td class="py-4 px-4 sm:px-6 align-top text-curry-brown leading-relaxed">
+              ${item.content}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // 切換檢視模式（時間軸卡片 vs 表格）
+    function switchView(view) {
+      currentView = view;
+      const timelineBtn = document.getElementById("view-timeline-btn");
+      const tableBtn = document.getElementById("view-table-btn");
+
+      if (view === "timeline") {
+        timelineBtn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white shadow-sm transition cursor-pointer";
+        timelineBtn.setAttribute("aria-selected", "true");
+        tableBtn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer";
+        tableBtn.setAttribute("aria-selected", "false");
+      } else {
+        tableBtn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white shadow-sm transition cursor-pointer";
+        tableBtn.setAttribute("aria-selected", "true");
+        timelineBtn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer";
+        timelineBtn.setAttribute("aria-selected", "false");
+      }
+      renderSyllabus();
+    }
+
+    // 設定分類篩選
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const btnFilter = btn.getAttribute("data-filter");
+        if (btnFilter === filter) {
+          btn.classList.add("ring-2", "ring-offset-1", "ring-curry-brown");
+          if (btnFilter === "all") {
+            btn.classList.remove("bg-curry-paper", "text-curry-brown");
+            btn.classList.add("bg-curry-brown", "text-white");
+          }
+        } else {
+          btn.classList.remove("ring-2", "ring-offset-1", "ring-curry-brown");
+          if (btnFilter === "all") {
+            btn.classList.remove("bg-curry-brown", "text-white");
+            btn.classList.add("bg-curry-paper", "text-curry-brown", "border", "border-amber-300");
+          }
+        }
+      });
+      renderSyllabus();
+    }
+
+    // 處理搜尋輸入
+    function handleSearch(val) {
+      currentSearch = val;
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderSyllabus();
+    }
+
+    // 清除搜尋框
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    // 重設所有篩選
+    function resetAllFilters() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      currentSearch = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      setFilter("all");
+    }
+
+    // 無障礙字體大小切換（標準 / 放大 / 特大）
+    function setFontSize(size) {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove("font-large", "font-xlarge");
+
+      const btns = {
+        normal: document.getElementById("btn-font-normal"),
+        large: document.getElementById("btn-font-large"),
+        xlarge: document.getElementById("btn-font-xlarge")
+      };
+
+      // 重設按鈕樣式
+      Object.values(btns).forEach(btn => {
+        btn.className = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-curry-brown hover:bg-amber-200/70 transition cursor-pointer";
+      });
+
+      if (size === "large") {
+        htmlEl.classList.add("font-large");
+        btns.large.className = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-600 text-white shadow-sm cursor-pointer";
+        showToast("已切換為「放大字級」，閱讀更輕鬆！");
+      } else if (size === "xlarge") {
+        htmlEl.classList.add("font-xlarge");
+        btns.xlarge.className = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-600 text-white shadow-sm cursor-pointer";
+        showToast("已切換為「特大字級」，清晰護眼！");
+      } else {
+        btns.normal.className = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-600 text-white shadow-sm cursor-pointer";
+        showToast("已恢復為「標準字級」");
+      }
+    }
+
+    // 顯示底部提示 Toast
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast-notification");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+
+      toast.classList.remove("hidden");
+      toast.classList.remove("toast-enter");
+      // 觸發重繪以重新播放動畫
+      void toast.offsetWidth;
+      toast.classList.add("toast-enter");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    // 一鍵複製完整課程文字稿（方便貼入彰化社區大學系統）
+    function copyCourseDraft() {
+      const syllabusText = syllabusData
+        .map(item => `${item.week}｜${item.title}：${item.content}`)
+        .join("\n");
+
+      const fullText = `【彰化社區大學 18週課程申請文字稿】
+
+課程名稱：
+香料魔法師的暖心咖哩廚房
+
+課程理念：
+透過料理世界各國咖哩，結合數位資訊辨識與情緒覺察溝通，培養跨世代共學樂趣，讓學員煮出健康美味並傳遞溫暖。
+
+課程目標：
+為連結社區跨世代情感並對抗網路食譜假訊息，本課程教導香料科學與多國咖哩烹飪。學員將學會辨識數位食譜真偽、掌握火候調味技巧，在小組協作中覺察自我與他人情緒，培養耐心與同理心，最終將手作溫度帶入家庭與彰化在地社區關懷。
+
+條件限制：
+歡迎20至80歲、對料理或數位學習有興趣的民眾報名，無須具備烹飪基礎。課程為初階入門，僅需具備基本生活自理能力，能安全使用刀具與爐火，並保有開放心胸願意與不同年齡層夥伴溝通協作、嘗試操作智慧型手機查詢資料即可。
+
+授課方式：
+講師示範與實際操作、團體互動及小組活動、案例討論與心得分享、實物觀賞及樣品教學、主題探討或簡報介紹、學員上台表演與展現。
+
+發展計畫：
+未來將進階開設「彰化在地物產創意咖哩研發」，結合社區小農食材與長者關懷共餐，並建立數位食譜資料庫永續傳承。
+
+教學設計：
+第4週《網紅食譜大破解》：1.破冰分享飲食心情(15m) 2.講師示範辨識網路食譜誇大話術(30m) 3.小組實作查證並改良減鹽咖哩(100m) 4.共食與情緒回饋(35m)。
+
+課程大綱（第1～18週）：
+${syllabusText}`;
+
+      try {
+        const copyArea = document.getElementById("hidden-copy-area");
+        copyArea.value = fullText;
+        copyArea.classList.remove("sr-only");
+        copyArea.select();
+        copyArea.setSelectionRange(0, 99999);
+        const successful = document.execCommand("copy");
+        copyArea.classList.add("sr-only");
+
+        if (successful) {
+          showToast("已成功複製完整課程文字稿！可直接貼入彰化社大系統。");
+        } else {
+          showToast("複製失敗，請手動選取文字複製。");
+        }
+      } catch (err) {
+        showToast("瀏覽器限制自動複製，請手動選取內容複製。");
+      }
+    }
+
+    // 頁面載入完成後初始化圖示與課程列表
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSyllabus();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
