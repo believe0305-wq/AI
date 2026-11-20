@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看見無限可能的自己｜王淑貞的 AI 學習旅程 - 彰化社區大學</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts：思源黑體與思源宋體，提升中文閱讀溫度與質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        warmCream: '#FDFBF7',
+                        softSand: '#F5EFE6',
+                        amberGlow: '#D97706',
+                        deepTeal: '#1E4E5F',
+                        sageTeal: '#2E6F7E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-warmCream text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-stone-900 overflow-x-hidden">
+
+    <!-- 頂部導覽與課程標籤 -->
+    <header class="sticky top-0 z-40 bg-warmCream/90 backdrop-blur-md border-b border-amber-200/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5">
+                <!-- 溫暖光點 SVG 圖示 -->
+                <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 text-amber-700 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </span>
+                <div>
+                    <p class="text-xs font-medium tracking-wider text-amber-800">彰化社區大學 • 終身學習故事</p>
+                    <p class="text-sm font-bold text-deepTeal">《讓AI解決我的生活大小事》初階課程</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs sm:text-sm text-stone-600 bg-softSand px-3.5 py-1.5 rounded-full border border-amber-200/70">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>週六下午的溫暖時光</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 主視覺 Hero 區塊 -->
+        <section class="relative rounded-3xl bg-gradient-to-br from-amber-50 via-softSand to-teal-50/70 p-6 sm:p-12 border border-amber-200/70 shadow-lg overflow-hidden">
+            <!-- 背景裝飾圓形光暈 -->
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-teal-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-1.5 rounded-full border border-amber-200 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium text-amber-900">學員心聲分享 • 52歲的科技新視界</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deepTeal leading-tight">
+                        每一次按下生成鍵，<br>
+                        <span class="text-amber-700">都為生活打開一扇全新的窗</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+                        從對科技的陌生與卻步，到親手創作出文字、圖像、影片、音樂與網頁程式。在彰化社區大學的週六下午，看見自己充滿無限可能的模樣。
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <button id="openWindowBtn" type="button" class="inline-flex items-center space-x-2 bg-deepTeal hover:bg-sageTeal active:scale-95 text-white font-medium px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+                            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                            <span>體驗「按下生成鍵」的感動</span>
+                        </button>
+                        <a href="#full-speech" class="inline-flex items-center space-x-1.5 bg-white/90 hover:bg-white text-stone-700 font-medium px-5 py-3.5 rounded-2xl border border-stone-200 shadow-sm transition-all">
+                            <span>閱讀完整分享稿</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 學員檔案卡片 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-amber-100 shadow-md space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <!-- 溫暖人像 SVG 插畫 -->
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-200 to-amber-100 flex items-center justify-center text-amber-800 shrink-0 shadow-inner">
+                                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <h2 class="text-xl font-bold text-stone-800">王淑貞</h2>
+                                    <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">52 歲</span>
+                                </div>
+                                <p class="text-sm text-stone-500 mt-0.5">彰化社區大學 • AI 初階課程學員</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-stone-100 pt-4 space-y-2.5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-stone-500">學習地點</span>
+                                <span class="font-medium text-stone-800">彰化社區大學</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-500">課程名稱</span>
+                                <span class="font-medium text-deepTeal">讓AI解決我的生活大小事</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-500">上課時間</span>
+                                <span class="font-medium text-stone-800">每週六下午</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-500">最深的收穫</span>
+                                <span class="font-medium text-amber-700">創造的喜悅與被肯定的感動</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動驚喜祝福橫幅（點擊「按下生成鍵」後顯示） -->
+            <div id="magicBanner" class="hidden mt-6 p-5 rounded-2xl bg-white/95 border-2 border-amber-300 shadow-md transition-all">
+                <div class="flex items-start space-x-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-amber-600">AI 靈感之窗已開啟</p>
+                        <p id="magicQuote" class="text-base sm:text-lg font-serif font-bold text-deepTeal mt-1">
+                            「年齡從不是學習的界限，每一次勇敢嘗試，都是送給自己最美的禮物。」
+                        </p>
+                        <p class="text-xs text-stone-500 mt-1">—— 獻給在彰化社區大學認真發光的王淑貞同學，以及每一位溫柔引導的老師</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 完整分享文字稿區塊 -->
+        <section id="full-speech" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/80 shadow-md">
+                <!-- 標題與閱讀輔助工具列 -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest text-amber-700 uppercase">Student Reflection</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepTeal mt-1">學習心路歷程分享稿</h2>
+                    </div>
+
+                    <!-- 字體大小切換 & 一鍵複製講稿 -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex rounded-xl bg-softSand p-1 border border-amber-200/60" role="group" aria-label="調整文字大小">
+                            <button id="fontNormalBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-white text-deepTeal shadow-sm transition-all cursor-pointer">
+                                標準字體
+                            </button>
+                            <button id="fontLargeBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
+                                放大閱讀
+                            </button>
+                        </div>
+
+                        <button id="copySpeechBtn" type="button" class="inline-flex items-center space-x-1.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span>複製講稿</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 講稿正文（完整保留您提供的每一字） -->
+                <article id="speechContent" class="mt-8 space-y-6 text-lg sm:text-xl leading-loose text-stone-700 tracking-wide transition-all">
+                    <p class="font-medium text-stone-900">
+                        大家好，我是<span class="bg-amber-100/80 text-amber-900 px-1.5 py-0.5 rounded-md font-bold">王淑貞</span>，今年<span class="font-bold text-deepTeal">52歲</span>。
+                    </p>
+
+                    <p>
+                        每個週六下午，我都會準時走進<span class="font-semibold text-deepTeal">彰化社區大學</span>的教室，參加<span class="font-semibold text-amber-800">《讓AI解決我的生活大小事》</span>初階課程。起初，面對科技我也曾感到陌生與卻步，但在這裡，老師總是帶著溫柔與耐心，看見我們每一次微小的突破。
+                    </p>
+
+                    <p class="pl-4 sm:pl-6 border-l-4 border-amber-400 bg-amber-50/50 py-3 pr-4 rounded-r-2xl text-stone-800">
+                        從第一篇動人的<span class="font-semibold text-deepTeal">文字稿</span>、第一張驚豔的<span class="font-semibold text-deepTeal">AI圖像</span>，到後來能親手<span class="font-semibold text-deepTeal">生成影片</span>、<span class="font-semibold text-deepTeal">創作音樂</span>，甚至寫出<span class="font-semibold text-deepTeal">網頁程式</span>——每一次按下生成鍵，都像是為生活打開一扇全新的窗。
+                    </p>
+
+                    <p class="font-medium text-stone-800">
+                        謝謝老師的陪伴與引導，讓我們在52歲的年紀，依然能體驗創造的喜悅與被肯定的感動。在彰化社大，我不僅學會了駕馭AI工具，更看見了充滿無限可能的自己！
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 五大 AI 創作突破里程碑互動區 -->
+        <section class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold tracking-widest text-amber-700 uppercase">Creative Milestones</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deepTeal">老師看見的每一次微小突破</h2>
+                <p class="text-sm sm:text-base text-stone-600">點擊下方卡片，回顧在週六下午課堂中親手完成的五項 AI 創新體驗</p>
+            </div>
+
+            <div id="milestoneGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- 里程碑卡片將由 JavaScript 動態渲染並支援點擊互動 -->
+            </div>
+
+            <!-- 選中里程碑的詳細感動筆記展示框 -->
+            <div id="milestoneDetail" class="bg-softSand/90 rounded-2xl p-6 border border-amber-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-4 transition-all">
+                <div id="detailIcon" class="w-12 h-12 rounded-2xl bg-deepTeal text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <!-- 圖示由 JS 填入 -->
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                        <span id="detailStep" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900">突破 01</span>
+                        <h3 id="detailTitle" class="text-lg font-bold text-deepTeal">第一篇動人的文字稿</h3>
+                    </div>
+                    <p id="detailDesc" class="text-sm sm:text-base text-stone-700 leading-relaxed">
+                        從不知道如何下指令，到看見螢幕上流暢寫出溫暖人心的文字，原來 AI 也能成為表達心意的最佳幫手。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-12 border-t border-amber-200/60 bg-softSand/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-600">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-deepTeal">彰化社區大學 • 《讓AI解決我的生活大小事》初階課程</p>
+                <p class="text-xs text-stone-500 mt-1">學員：王淑貞（52歲）｜ 紀錄每一個週六下午的成長與感動</p>
+            </div>
+            <div class="text-xs text-amber-800 bg-amber-100/80 px-4 py-2 rounded-full font-medium">
+                「看見充滿無限可能的自己」
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自訂提示訊息框 (Toast Notification，不使用 alert) -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-deepTeal text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-2.5 border border-teal-600">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toastMessage" class="text-sm font-medium">已成功複製講稿內容！</span>
+        </div>
+    </div>
+
+    <script>
+        // 完整講稿純文字（用於一鍵複製功能）
+        const FULL_SPEECH_TEXT = `大家好，我是王淑貞，今年52歲。
+
+每個週六下午，我都會準時走進彰化社區大學的教室，參加《讓AI解決我的生活大小事》初階課程。起初，面對科技我也曾感到陌生與卻步，但在這裡，老師總是帶著溫柔與耐心，看見我們每一次微小的突破。
+
+從第一篇動人的文字稿、第一張驚豔的AI圖像，到後來能親手生成影片、創作音樂，甚至寫出網頁程式——每一次按下生成鍵，都像是為生活打開一扇全新的窗。
+
+謝謝老師的陪伴與引導，讓我們在52歲的年紀，依然能體驗創造的喜悅與被肯定的感動。在彰化社大，我不僅學會了駕馭AI工具，更看見了充滿無限可能的自己！`;
+
+        // 五大 AI 創作突破資料
+        const milestones = [
+            {
+                step: '突破 01',
+                title: '動人的文字稿',
+                shortTitle: '文字稿',
+                desc: '從不知道如何與 AI 對話，到親手引導出真摯動人的文章與講稿，把生活中的點滴化為溫暖的文字力量。',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`
+            },
+            {
+                step: '突破 02',
+                title: '驚豔的 AI 圖像',
+                shortTitle: 'AI 圖像',
+                desc: '將腦海中的想像化作一幅幅色彩斑斕的畫作，看著第一張專屬圖像誕生時，內心充滿了驚喜與成就感。',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>`
+            },
+            {
+                step: '突破 03',
+                title: '親手生成影片',
+                shortTitle: '生成影片',
+                desc: '讓靜態的畫面動起來！原來不需要複雜的剪輯軟體，也能在課堂上創作出充滿故事感的動態短片。',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`
+            },
+            {
+                step: '突破 04',
+                title: '專屬創作音樂',
+                shortTitle: '創作音樂',
+                desc: '輸入心情與旋律風格，AI 便譜出動聽的樂章。52歲的我們，也能成為自己生活中的音樂創作者。',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>`
+            },
+            {
+                step: '突破 05',
+                title: '寫出網頁程式',
+                shortTitle: '網頁程式',
+                desc: '過去覺得遙不可及的程式碼，在老師溫柔引導下竟能親手生成出屬於自己的網頁，真正體會到無限可能！',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>`
+            }
+        ];
+
+        // 溫暖金句輪播陣列
+        const inspiringQuotes = [
+            '「年齡從不是學習的界限，每一次勇敢嘗試，都是送給自己最美的禮物。」',
+            '「在彰化社區大學的週六下午，科技不再冰冷，而是充滿溫度與陪伴的橋樑。」',
+            '「謝謝老師看見每一次微小的進步，讓我們在52歲依然閃閃發光！」',
+            '「每一次按下生成鍵，都像是為生活打開一扇全新的窗。」'
+        ];
+        let quoteIndex = 0;
+
+        // 顯示自訂 Toast 提示
+        function showToast(msg) {
+            const toastBox = document.getElementById('toastBox');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = msg;
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // 初始化五張里程碑卡片
+        function renderMilestones(activeIndex = 0) {
+            const grid = document.getElementById('milestoneGrid');
+            grid.innerHTML = '';
+
+            milestones.forEach((item, index) => {
+                const isActive = index === activeIndex;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `text-left p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-4 ${
+                    isActive
+                        ? 'bg-deepTeal text-white border-deepTeal shadow-lg -translate-y-1'
+                        : 'bg-white hover:bg-amber-50/70 text-stone-800 border-stone-200/80 shadow-sm'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-11 h-11 rounded-xl flex items-center justify-center ${
+                            isActive ? 'bg-amber-400/20 text-amber-300' : 'bg-amber-100 text-amber-700'
+                        }">
+                            ${item.icon}
+                        </span>
+                        <span class="text-xs font-bold tracking-wider ${
+                            isActive ? 'text-amber-300' : 'text-stone-400'
+                        }">${item.step}</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-base sm:text-lg">${item.shortTitle}</p>
+                        <p class="text-xs mt-1 ${isActive ? 'text-teal-100' : 'text-stone-500'}">點擊查看學習感動</p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    renderMilestones(index);
+                    updateMilestoneDetail(index);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // 更新下方詳細說明區
+        function updateMilestoneDetail(index) {
+            const item = milestones[index];
+            document.getElementById('detailIcon').innerHTML = item.icon;
+            document.getElementById('detailStep').textContent = item.step;
+            document.getElementById('detailTitle').textContent = item.title;
+            document.getElementById('detailDesc').textContent = item.desc;
+        }
+
+        // 頁面載入後綁定事件
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMilestones(0);
+            updateMilestoneDetail(0);
+
+            // 按下生成鍵互動效果
+            const openWindowBtn = document.getElementById('openWindowBtn');
+            const magicBanner = document.getElementById('magicBanner');
+            const magicQuote = document.getElementById('magicQuote');
+
+            openWindowBtn.addEventListener('click', () => {
+                magicBanner.classList.remove('hidden');
+                magicQuote.textContent = inspiringQuotes[quoteIndex];
+                quoteIndex = (quoteIndex + 1) % inspiringQuotes.length;
+                showToast('✨ 已為生活打開一扇全新的窗！');
+            });
+
+            // 字體大小切換（方便上台朗讀或長輩舒適閱讀）
+            const fontNormalBtn = document.getElementById('fontNormalBtn');
+            const fontLargeBtn = document.getElementById('fontLargeBtn');
+            const speechContent = document.getElementById('speechContent');
+
+            fontNormalBtn.addEventListener('click', () => {
+                speechContent.classList.remove('text-2xl', 'sm:text-3xl');
+                speechContent.classList.add('text-lg', 'sm:text-xl');
+                fontNormalBtn.classList.add('bg-white', 'text-deepTeal', 'shadow-sm');
+                fontNormalBtn.classList.remove('text-stone-600');
+                fontLargeBtn.classList.remove('bg-white', 'text-deepTeal', 'shadow-sm');
+                fontLargeBtn.classList.add('text-stone-600');
+            });
+
+            fontLargeBtn.addEventListener('click', () => {
+                speechContent.classList.remove('text-lg', 'sm:text-xl');
+                speechContent.classList.add('text-2xl', 'sm:text-3xl');
+                fontLargeBtn.classList.add('bg-white', 'text-deepTeal', 'shadow-sm');
+                fontLargeBtn.classList.remove('text-stone-600');
+                fontNormalBtn.classList.remove('bg-white', 'text-deepTeal', 'shadow-sm');
+                fontNormalBtn.classList.add('text-stone-600');
+                showToast('已切換為「放大閱讀」模式');
+            });
+
+            // 一鍵複製講稿（使用相容性最高的 execCommand 方式）
+            const copySpeechBtn = document.getElementById('copySpeechBtn');
+            copySpeechBtn.addEventListener('click', () => {
+                try {
+                    const tempTextarea = document.createElement('textarea');
+                    tempTextarea.value = FULL_SPEECH_TEXT;
+                    tempTextarea.style.position = 'fixed';
+                    tempTextarea.style.opacity = '0';
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempTextarea);
+                    showToast('已複製王淑貞同學的完整分享稿！');
+                } catch (err) {
+                    showToast('複製時發生小狀況，請手動選取文字複製');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
